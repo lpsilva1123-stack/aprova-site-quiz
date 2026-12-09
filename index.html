@@ -135,6 +135,13 @@ fbq('track','PageView');
       ["🔭","Ainda sem data, estou me preparando antes","base"]]}
   ];
 
+  var VAR = {
+    "2": {s:"“O servidor público nomeado para cargo efetivo adquire estabilidade após 3 anos de efetivo exercício.”", correct:"c",
+          fb:"<b>Gabarito: CERTO.</b> Pelo art. 41 da Constituição, o servidor nomeado para cargo efetivo em virtude de concurso público é estável após três anos de efetivo exercício. Muita gente marca errado lembrando dos antigos 2 anos, que mudaram com a Emenda Constitucional 19, de 1998."},
+    "3": {s:"“Salvo disposição em contrário, a lei começa a vigorar no país na data de sua publicação.”", correct:"e",
+          fb:"<b>Gabarito: ERRADO.</b> Pela Lei de Introdução às Normas do Direito Brasileiro (art. 1º), salvo disposição contrária, a lei começa a vigorar em todo o país 45 dias depois de oficialmente publicada. É o tipo de prazo que a banca adora trocar."}
+  };
+  try{ var qv = new URLSearchParams(location.search).get("q"); if(VAR[qv]){ Q[0].s=VAR[qv].s; Q[0].correct=VAR[qv].correct; Q[0].fb=VAR[qv].fb; } }catch(e){}
   function setProgress(i){
     prog.style.display="block"; stepLabel.style.display="block";
     progBar.style.width = Math.round((i)/Q.length*100)+"%";
