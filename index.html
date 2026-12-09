@@ -62,7 +62,18 @@
   footer{margin-top:26px;font-size:11px;color:#6f7ca6;text-align:center;line-height:1.6}
   .hide{display:none!important}
 </style>
-<!-- META PIXEL: cole aqui o código base do seu Pixel (fbq init + PageView) -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1524754979544011');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1524754979544011&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 <div class="wrap">
@@ -251,7 +262,7 @@
       '<div class="small">Na página você pode baixar uma amostra gratuita antes de decidir.</div>'+
       '</div>';
     window.scrollTo({top:0,behavior:"smooth"});
-    document.getElementById("cta").onclick=function(){ track("QuizCTA",{perfil:p.nome}); };
+    document.getElementById("cta").onclick=function(){ track("QuizCTA",{perfil:p.nome}); try{ fbq("track","Lead",{content_name:p.nome}); }catch(e){} };
   }
 
   function bar(label,val,color){
