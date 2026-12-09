@@ -99,6 +99,10 @@ fbq('track','PageView');
   function track(ev, data){ try{ if(typeof fbq==="function"){ fbq("trackCustom", ev, data||{}); } }catch(e){} }
 
   var Q = [
+    {id:"teste", quiz:true, t:"Certo ou errado?", s:"\"O princípio da eficiência está previsto no caput do art. 37 da Constituição Federal desde a sua redação original, de 1988.\"", o:[
+      ["✅","Certo","c"],
+      ["❌","Errado","e"]], correct:"e",
+      fb:"<b>Gabarito: ERRADO.</b> A eficiência só entrou no art. 37 com a Emenda Constitucional 19, de 1998. A redação original trazia apenas legalidade, impessoalidade, moralidade e publicidade. É exatamente esse tipo de detalhe que a banca usa para derrubar candidato."},
     {id:"area", t:"Para qual área você está estudando?", o:[
       ["⚖️","Tribunais (TJ, TRF, TRT, TSE)","tribunais"],
       ["💰","Fiscal e controle (Receita, TCs, Sefaz)","fiscal"],
@@ -125,10 +129,6 @@ fbq('track','PageView');
       ["🌱","Ainda não, vou fazer a primeira","nunca"],
       ["😤","Sim, e fiquei perto da nota de corte","perto"],
       ["📉","Sim, e fiquei longe da nota de corte","longe"]]},
-    {id:"teste", quiz:true, t:"Teste rápido no estilo Cebraspe. Certo ou errado?", s:"\"O princípio da eficiência está previsto no caput do art. 37 da Constituição Federal desde a sua redação original, de 1988.\"", o:[
-      ["✅","Certo","c"],
-      ["❌","Errado","e"]], correct:"e",
-      fb:"<b>Gabarito: ERRADO.</b> A eficiência só entrou no art. 37 com a Emenda Constitucional 19, de 1998. A redação original trazia apenas legalidade, impessoalidade, moralidade e publicidade. É exatamente esse tipo de detalhe que a banca usa para derrubar candidato."},
     {id:"quando", t:"Quando é a sua próxima prova?", o:[
       ["🚨","Edital aberto ou já saiu","agora"],
       ["📅","Nos próximos 6 meses","6m"],
@@ -159,12 +159,14 @@ fbq('track','PageView');
   function ask(i){
     if(i>=Q.length){ return loading(); }
     var q = Q[i]; setProgress(i);
-    var h = '<div class="card"><h2>'+q.t+'</h2>';
+    var h = '<div class="card">';
+    if(i===0){ h += '<div class="pill">Teste rápido · estilo Cebraspe</div>'; }
+    h += '<h2>'+q.t+'</h2>';
     if(q.s){ h += '<div class="box" style="margin-top:0"><p style="color:#fff;font-style:italic">'+q.s+'</p></div>'; }
     h += '<div class="opts">';
     q.o.forEach(function(o,k){ h += '<button class="opt" data-k="'+k+'"><span class="ic">'+o[0]+'</span><span>'+o[1]+'</span></button>'; });
     h += '</div>';
-    if(q.quiz){ h += '<div class="feedback" id="fb">'+q.fb+'</div><button class="btn hide" id="next" style="margin-top:14px">Continuar →</button>'; }
+    if(q.quiz){ h += '<div class="feedback" id="fb">'+q.fb+'<br><br>Responda mais 6 perguntas rápidas e descubra o seu <b>perfil de concurseiro</b>.</div><button class="btn pulse hide" id="next" style="margin-top:14px">Descobrir meu perfil →</button>'; }
     h += '</div>';
     app.innerHTML = h;
     window.scrollTo({top:0,behavior:"smooth"});
@@ -172,6 +174,7 @@ fbq('track','PageView');
     btns.forEach(function(b){
       b.onclick=function(){
         var o = q.o[+b.dataset.k]; A[q.id]=o[2];
+        if(i===0){ track("QuizStart"); }
         if(q.quiz){
           btns.forEach(function(x){ x.disabled=true; if(q.o[+x.dataset.k][2]===q.correct) x.classList.add("right"); });
           if(o[2]!==q.correct) b.classList.add("wrong");
@@ -269,7 +272,7 @@ fbq('track','PageView');
     return '<div class="row"><span>'+label+'</span><span>'+val+'%</span></div><div class="bar"><i style="width:'+val+'%;background:'+color+'"></i></div>';
   }
 
-  intro();
+  ask(0);
 })();
 </script>
 </body>
