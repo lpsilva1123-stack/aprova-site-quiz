@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico do Concurseiro: descubra por que você estuda e não retém</title>
+<meta name="description" content="Teste gratuito de 1 minuto: descubra seu perfil de estudo para concursos e o método que encaixa na sua rotina.">
+<style>
+  :root{
+    --bg:#0b1630; --card:#12214a; --card2:#172a5c; --ink:#f3f5fb; --muted:#a9b4d4;
+    --gold:#ffc23d; --gold2:#ffd77a; --ok:#2ecc8f; --bad:#ff6b6b; --line:#25386e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+  body{min-height:100vh;display:flex;justify-content:center;padding:18px 14px 40px}
+  .wrap{width:100%;max-width:520px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.3px;font-size:14px;color:var(--gold);margin-bottom:14px}
+  .brand span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--gold);color:var(--bg);font-size:16px}
+  .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px;display:none}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s ease}
+  .step-label{font-size:12px;color:var(--muted);margin-bottom:14px;display:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1{font-size:26px;line-height:1.2;margin-bottom:12px}
+  h1 em{font-style:normal;color:var(--gold)}
+  h2{font-size:21px;line-height:1.3;margin-bottom:16px}
+  p{color:var(--muted);margin-bottom:14px}
+  .pill{display:inline-block;background:rgba(255,194,61,.14);color:var(--gold);font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:12px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{width:100%;text-align:left;background:var(--card2);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:15px 16px;font-size:16px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s}
+  .opt:hover{border-color:var(--gold)}
+  .opt .ic{font-size:22px;flex:0 0 auto}
+  .opt.sel{border-color:var(--gold);background:#22346e}
+  .opt.right{border-color:var(--ok);background:rgba(46,204,143,.15)}
+  .opt.wrong{border-color:var(--bad);background:rgba(255,107,107,.12)}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:17px 18px;font-size:17px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1300;text-align:center;text-decoration:none;box-shadow:0 8px 24px rgba(255,194,61,.25)}
+  .btn:active{transform:scale(.98)}
+  .btn.pulse{animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,194,61,.5)}50%{box-shadow:0 0 0 12px rgba(255,194,61,0)}}
+  .small{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+  .checks{list-style:none;margin:6px 0 18px}
+  .checks li{padding:7px 0 7px 30px;position:relative;color:var(--ink);font-size:15px}
+  .checks li:before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:rgba(46,204,143,.18);color:var(--ok);display:grid;place-items:center;font-size:12px;font-weight:900}
+  .feedback{margin-top:14px;padding:14px;border-radius:12px;background:var(--card2);border-left:4px solid var(--gold);font-size:15px;display:none}
+  .feedback b{color:var(--gold)}
+  .loader{text-align:center;padding:24px 6px}
+  .spin{width:54px;height:54px;border:5px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:0 auto 18px;animation:sp 0.9s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .ltxt{color:var(--ink);font-weight:600;min-height:24px}
+  .result-tag{font-size:13px;color:var(--muted);margin-bottom:4px}
+  .profile{font-size:28px;font-weight:900;color:var(--gold);line-height:1.15;margin-bottom:14px}
+  .meter{margin:14px 0 18px}
+  .meter .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:4px}
+  .meter .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px}
+  .meter .bar i{display:block;height:100%;border-radius:99px}
+  .box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+  .box h3{font-size:16px;margin-bottom:8px}
+  .box p{margin-bottom:0;font-size:15px}
+  .divider{height:1px;background:var(--line);margin:20px 0}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;justify-content:center}
+  .badges span{font-size:12px;background:var(--card2);border:1px solid var(--line);padding:6px 10px;border-radius:99px;color:var(--ink)}
+  footer{margin-top:26px;font-size:11px;color:#6f7ca6;text-align:center;line-height:1.6}
+  .hide{display:none!important}
+</style>
+<!-- META PIXEL: cole aqui o código base do seu Pixel (fbq init + PageView) -->
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span>✎</span> DIAGNÓSTICO DO CONCURSEIRO</div>
+  <div class="progress" id="prog"><i id="progBar"></i></div>
+  <div class="step-label" id="stepLabel"></div>
+  <div id="app"></div>
+  <footer>
+    Este é um teste independente e gratuito. Não temos vínculo oficial com bancas ou órgãos públicos.<br>
+    Podemos receber comissão por indicações de produtos recomendados nesta página.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var LINK = "https://kiwify.app/mg12y4b?afid=8zDrDu9z";
+  var app = document.getElementById("app");
+  var prog = document.getElementById("prog");
+  var progBar = document.getElementById("progBar");
+  var stepLabel = document.getElementById("stepLabel");
+  var A = {};
+
+  function track(ev, data){ try{ if(typeof fbq==="function"){ fbq("trackCustom", ev, data||{}); } }catch(e){} }
+
+  var Q = [
+    {id:"area", t:"Para qual área você está estudando?", o:[
+      ["⚖️","Tribunais (TJ, TRF, TRT, TSE)","tribunais"],
+      ["💰","Fiscal e controle (Receita, TCs, Sefaz)","fiscal"],
+      ["🚓","Policial (PF, PRF, PC, PM)","policial"],
+      ["🏛️","Administrativo / CNU / INSS","adm"],
+      ["🤔","Ainda estou decidindo","indef"]]},
+    {id:"tempo", t:"Quanto tempo por dia você consegue estudar, de verdade?", o:[
+      ["⏱️","Menos de 1 hora","1"],
+      ["🕐","Entre 1 e 2 horas","2"],
+      ["🕓","Entre 2 e 4 horas","3"],
+      ["🔥","Mais de 4 horas","4"]]},
+    {id:"metodo", t:"Como você estuda hoje, na maior parte do tempo?", o:[
+      ["🎥","Videoaulas","video"],
+      ["📚","PDFs de cursinho ou apostilas grandes","apostila"],
+      ["✍️","Faço meus próprios resumos","resumo"],
+      ["❓","Resolvo questões","questoes"],
+      ["🌀","Sem método fixo, vou testando","sem"]]},
+    {id:"dor", t:"Qual dessas frases mais parece com você?", o:[
+      ["🧠","\"Estudo, mas uma semana depois já esqueci quase tudo\"","esquece"],
+      ["📄","\"O edital é tão grande que nem sei por onde começar\"","edital"],
+      ["🎯","\"Estudo muito, mas na prova cai o que eu não vi\"","banca"],
+      ["⌛","\"Nunca sobra tempo para revisar\"","revisao"]]},
+    {id:"prova", t:"Você já fez alguma prova de concurso?", o:[
+      ["🌱","Ainda não, vou fazer a primeira","nunca"],
+      ["😤","Sim, e fiquei perto da nota de corte","perto"],
+      ["📉","Sim, e fiquei longe da nota de corte","longe"]]},
+    {id:"teste", quiz:true, t:"Teste rápido no estilo Cebraspe. Certo ou errado?", s:"\"O princípio da eficiência está previsto no caput do art. 37 da Constituição Federal desde a sua redação original, de 1988.\"", o:[
+      ["✅","Certo","c"],
+      ["❌","Errado","e"]], correct:"e",
+      fb:"<b>Gabarito: ERRADO.</b> A eficiência só entrou no art. 37 com a Emenda Constitucional 19, de 1998. A redação original trazia apenas legalidade, impessoalidade, moralidade e publicidade. É exatamente esse tipo de detalhe que a banca usa para derrubar candidato."},
+    {id:"quando", t:"Quando é a sua próxima prova?", o:[
+      ["🚨","Edital aberto ou já saiu","agora"],
+      ["📅","Nos próximos 6 meses","6m"],
+      ["🔭","Ainda sem data, estou me preparando antes","base"]]}
+  ];
+
+  function setProgress(i){
+    prog.style.display="block"; stepLabel.style.display="block";
+    progBar.style.width = Math.round((i)/Q.length*100)+"%";
+    stepLabel.textContent = "Pergunta "+(i+1)+" de "+Q.length;
+  }
+  function hideProgress(){ prog.style.display="none"; stepLabel.style.display="none"; }
+
+  function intro(){
+    hideProgress();
+    app.innerHTML =
+      '<div class="card">'+
+      '<div class="pill">Teste gratuito · 1 minuto</div>'+
+      '<h1>Por que você estuda, estuda… e <em>esquece tudo</em> na hora da prova?</h1>'+
+      '<p>Responda 7 perguntas rápidas e descubra o seu <b style="color:#fff">perfil de concurseiro</b>, o erro que está travando sua aprovação e o método que encaixa no tempo que você tem.</p>'+
+      '<ul class="checks"><li>Diagnóstico personalizado na hora</li><li>Inclui 1 questão real no estilo Cebraspe</li><li>Sem cadastro, sem e-mail</li></ul>'+
+      '<button class="btn pulse" id="start">Fazer meu diagnóstico grátis →</button>'+
+      '<div class="small">Leva cerca de 1 minuto</div>'+
+      '</div>';
+    document.getElementById("start").onclick=function(){ track("QuizStart"); ask(0); };
+  }
+
+  function ask(i){
+    if(i>=Q.length){ return loading(); }
+    var q = Q[i]; setProgress(i);
+    var h = '<div class="card"><h2>'+q.t+'</h2>';
+    if(q.s){ h += '<div class="box" style="margin-top:0"><p style="color:#fff;font-style:italic">'+q.s+'</p></div>'; }
+    h += '<div class="opts">';
+    q.o.forEach(function(o,k){ h += '<button class="opt" data-k="'+k+'"><span class="ic">'+o[0]+'</span><span>'+o[1]+'</span></button>'; });
+    h += '</div>';
+    if(q.quiz){ h += '<div class="feedback" id="fb">'+q.fb+'</div><button class="btn hide" id="next" style="margin-top:14px">Continuar →</button>'; }
+    h += '</div>';
+    app.innerHTML = h;
+    window.scrollTo({top:0,behavior:"smooth"});
+    var btns = app.querySelectorAll(".opt");
+    btns.forEach(function(b){
+      b.onclick=function(){
+        var o = q.o[+b.dataset.k]; A[q.id]=o[2];
+        if(q.quiz){
+          btns.forEach(function(x){ x.disabled=true; if(q.o[+x.dataset.k][2]===q.correct) x.classList.add("right"); });
+          if(o[2]!==q.correct) b.classList.add("wrong");
+          A.acertou = (o[2]===q.correct);
+          document.getElementById("fb").style.display="block";
+          var n=document.getElementById("next"); n.classList.remove("hide"); n.onclick=function(){ ask(i+1); };
+        } else {
+          b.classList.add("sel");
+          setTimeout(function(){ ask(i+1); }, 260);
+        }
+      };
+    });
+  }
+
+  function loading(){
+    progBar.style.width="100%"; stepLabel.textContent="Analisando…";
+    var msgs=["Cruzando seu tempo diário com o tamanho do edital…","Identificando o ponto que mais derruba sua nota…","Montando seu perfil de concurseiro…"];
+    app.innerHTML='<div class="card loader"><div class="spin"></div><div class="ltxt" id="lt">'+msgs[0]+'</div></div>';
+    var k=0; var it=setInterval(function(){ k++; if(k<msgs.length){ document.getElementById("lt").textContent=msgs[k]; } else { clearInterval(it); result(); } }, 1100);
+  }
+
+  function profile(){
+    if(A.prova==="perto") return "quase";
+    if(A.dor==="esquece"||A.dor==="revisao") return "esquecedor";
+    if(A.tempo==="1"||A.tempo==="2"||A.dor==="edital") return "sobrecarregado";
+    return "bussola";
+  }
+
+  var P = {
+    sobrecarregado:{nome:"O Concurseiro Sobrecarregado", diag:"Você tem um edital do tamanho de uma enciclopédia e um dia de 24 horas como todo mundo. O problema não é força de vontade: é que o material que você usa foi feito para quem tem o dia livre."},
+    esquecedor:{nome:"O Esquecedor Crônico", diag:"Você estuda de verdade, mas o conteúdo não fica. Isso não é falta de capacidade: é falta de revisão rápida. Quem revisa por material denso desiste, porque cada revisão vira um estudo novo."},
+    bussola:{nome:"O Estudante Sem Bússola", diag:"Você tem disposição, mas está gastando energia com o que a banca quase não cobra. Sem saber o que cai e como cai, até horas de estudo viram tiro no escuro."},
+    quase:{nome:"O Quase Aprovado", diag:"Você já mostrou que tem nível. O que separa você da vaga são poucos pontos, e esses pontos costumam estar nos detalhes: pegadinhas, exceções e jurisprudência que passam batido em material extenso."}
+  };
+
+  var AREA = {tribunais:"tribunais",fiscal:"a área fiscal",policial:"a área policial",adm:"a área administrativa",indef:"o seu primeiro concurso"};
+  var TEMPO = {"1":"menos de 1 hora","2":"1 a 2 horas","3":"2 a 4 horas","4":"mais de 4 horas"};
+
+  function result(){
+    hideProgress();
+    var p = P[profile()];
+    track("QuizComplete",{perfil:p.nome});
+    var tempoTxt = TEMPO[A.tempo]||"pouco tempo";
+    var areaTxt = AREA[A.area]||"o seu concurso";
+    var metodoTxt = {
+      video:"Videoaula é ótima para entender, mas péssima para revisar: ninguém consegue rever 40 horas de aula antes da prova.",
+      apostila:"Apostila grande dá a sensação de estar completo, mas consome o tempo que deveria ir para revisão e questões.",
+      resumo:"Fazer o próprio resumo funciona, mas custa caro: você passa mais tempo escrevendo do que fixando, e corre o risco de deixar de fora o que a banca cobra.",
+      questoes:"Resolver questões é o caminho certo. O que falta é uma base enxuta para consultar e revisar o que você erra.",
+      sem:"Sem um método fixo, cada semana começa do zero. Você precisa de uma base única e organizada para estudar e revisar."
+    }[A.metodo]||"";
+    var urg = {agora:"Com o edital aberto, cada semana conta. Você não tem tempo para ler material de mil páginas.",
+               "6m":"Seis meses passam rápido. O ideal é ter tudo esquematizado agora para sobrar tempo de revisar perto da prova.",
+               base:"Você está na melhor fase para montar uma base sólida, antes da pressão do edital."}[A.quando]||"";
+    var teste = A.acertou ?
+      "Você acertou a questão de pegadinha. Ótimo sinal: o seu nível está aí, falta organizar." :
+      "Você caiu na pegadinha da questão. Calma: é uma das mais clássicas, e é justamente o tipo de detalhe que um bom resumo destaca.";
+
+    var conh = A.acertou?72:48, ret = (A.dor==="esquece"||A.dor==="revisao")?31:52, efic = (A.tempo==="1"||A.tempo==="2")?38:58;
+
+    app.innerHTML =
+      '<div class="card">'+
+      '<div class="result-tag">Seu perfil é:</div>'+
+      '<div class="profile">'+p.nome+'</div>'+
+      '<p style="color:#fff">'+p.diag+'</p>'+
+      '<div class="meter">'+
+        bar("Conhecimento de detalhes da banca",conh,"#ffc23d")+
+        bar("Retenção do que estuda",ret,"#ff6b6b")+
+        bar("Aproveitamento do tempo",efic,"#ff9f43")+
+      '<div class="small" style="text-align:left;margin-top:-4px">Estimativa com base nas suas respostas.</div></div>'+
+      '<div class="box"><h3>📌 O que está te travando</h3><p>Você estuda <b style="color:#fff">'+tempoTxt+'</b> por dia para '+areaTxt+'. '+metodoTxt+'</p></div>'+
+      '<div class="box"><h3>🎯 Sobre a questão do teste</h3><p>'+teste+'</p></div>'+
+      '<div class="box"><h3>⏳ Seu momento</h3><p>'+urg+'</p></div>'+
+      '<div class="divider"></div>'+
+      '<h2>O que funciona para o seu perfil</h2>'+
+      '<p>Para quem tem o seu tempo e a sua dificuldade, a troca que mais faz diferença é sair do material extenso e estudar por <b style="color:#fff">resumos esquematizados</b>: o essencial de cada matéria, com as pegadinhas destacadas e um resumo de véspera para revisar rápido.</p>'+
+      '<p>O material que eu recomendo para isso é o <b style="color:#fff">Combão Todas as Matérias, da Vigente Resumos</b>:</p>'+
+      '<ul class="checks">'+
+        '<li>35 matérias em PDF: Direito, Português, RLM, Informática, AFO, Contabilidade e mais</li>'+
+        '<li>Quadros comparativos e boxes de "Atenção" com as pegadinhas da banca</li>'+
+        '<li>Jurisprudência do STF e STJ e questões reais do Cebraspe comentadas</li>'+
+        '<li>Resumo de véspera ao fim de cada tópico, para revisar rápido</li>'+
+        '<li>Acesso vitalício, com atualizações mensais</li>'+
+        '<li>4 bônus: cadernos de Lei Seca, Jurisprudência e Erros, e guia de estudo</li>'+
+      '</ul>'+
+      '<a class="btn pulse" id="cta" href="'+LINK+'" target="_blank" rel="noopener">Ver o material e a amostra grátis →</a>'+
+      '<div class="badges"><span>🛡️ Garantia de 7 dias</span><span>💳 Parcela no cartão</span><span>⚡ Pix e boleto</span><span>📱 Celular, PC ou impresso</span></div>'+
+      '<div class="small">Na página você pode baixar uma amostra gratuita antes de decidir.</div>'+
+      '</div>';
+    window.scrollTo({top:0,behavior:"smooth"});
+    document.getElementById("cta").onclick=function(){ track("QuizCTA",{perfil:p.nome}); };
+  }
+
+  function bar(label,val,color){
+    return '<div class="row"><span>'+label+'</span><span>'+val+'%</span></div><div class="bar"><i style="width:'+val+'%;background:'+color+'"></i></div>';
+  }
+
+  intro();
+})();
+</script>
+</body>
+</html>
